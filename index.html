@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Interactive Profile Card</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <h1>Interactive Profile Card</h1>
+        
+        <!-- Input Section -->
+        <div class="input-section">
+            <input type="text" id="nameInput" placeholder="Enter your name">
+            <input type="text" id="titleInput" placeholder="Enter your title">
+            <button id="updateBtn">Update Profile</button>
+        </div>
+
+        <!-- Profile Card -->
+        <div class="profile-card">
+            <!-- Profile Image Section -->
+            <div class="profile-image">
+                <img src="https://via.placeholder.com/150" alt="Profile Picture">
+            </div>
+
+            <!-- Profile Info Section -->
+            <div class="profile-info">
+                <h2 id="profileName">John Doe</h2>
+                <h3 id="profileTitle">Web Developer</h3>
+                
+                <!-- Bio Section -->
+                <div class="bio">
+                    <p>Passionate about creating beautiful and functional web experiences. 
+                       Always learning new technologies and improving my skills.</p>
+                </div>
+
+                <!-- Hobby Display -->
+                <div class="hobby-section">
+                    <p><strong>Current Interest:</strong> <span id="currentHobby">Click the button to discover!</span></p>
+                    <button id="hobbyBtn">Show Random Hobby</button>
+                </div>
+
+                <!-- Profile Views Counter -->
+                <div class="stats-section">
+                    <p><strong>Profile Views:</strong> <span id="viewCount">0</span></p>
+                    <button id="viewBtn">Add View</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
+

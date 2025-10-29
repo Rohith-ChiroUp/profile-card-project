@@ -1,0 +1,325 @@
+/* Reset and Base Styles */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    min-height: 100vh;
+    padding: 20px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* Container */
+.container {
+    width: 100%;
+    max-width: 900px;
+    margin: 0 auto;
+}
+
+.container > h1 {
+    text-align: center;
+    color: white;
+    margin-bottom: 30px;
+    font-size: 2.5rem;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+/* Input Section */
+.input-section {
+    background: white;
+    padding: 20px;
+    border-radius: 10px;
+    margin-bottom: 30px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.input-section input {
+    flex: 1;
+    min-width: 200px;
+    padding: 12px;
+    border: 2px solid #e0e0e0;
+    border-radius: 5px;
+    font-size: 1rem;
+    transition: border-color 0.3s;
+}
+
+.input-section input:focus {
+    outline: none;
+    border-color: #667eea;
+}
+
+.input-section button {
+    padding: 12px 24px;
+    background: #667eea;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: background 0.3s, transform 0.2s;
+}
+
+.input-section button:hover {
+    background: #5568d3;
+    transform: translateY(-2px);
+}
+
+.input-section button:active {
+    transform: translateY(0);
+}
+
+/* Profile Card - Using CSS Grid for larger screens */
+.profile-card {
+    background: white;
+    border-radius: 15px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+    padding: 30px;
+    display: grid;
+    grid-template-columns: 200px 1fr;
+    gap: 30px;
+    animation: fadeIn 0.6s ease-in;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Profile Image Section */
+.profile-image {
+    position: relative;
+}
+
+.profile-image img {
+    width: 100%;
+    border-radius: 50%;
+    border: 5px solid #667eea;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.profile-image img:hover {
+    transform: scale(1.05);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+}
+
+/* Profile Info Section - Using Flexbox */
+.profile-info {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.profile-info h2 {
+    color: #333;
+    font-size: 2rem;
+    margin-bottom: 5px;
+}
+
+.profile-info h3 {
+    color: #667eea;
+    font-size: 1.3rem;
+    font-weight: 500;
+}
+
+/* Bio Section */
+.bio {
+    background: #f8f9fa;
+    padding: 15px;
+    border-radius: 8px;
+    border-left: 4px solid #667eea;
+    margin: 10px 0;
+}
+
+.bio p {
+    color: #555;
+    line-height: 1.6;
+}
+
+/* Hobby Section */
+.hobby-section {
+    background: #e8f4f8;
+    padding: 15px;
+    border-radius: 8px;
+    border-left: 4px solid #4a90e2;
+}
+
+.hobby-section p {
+    margin-bottom: 10px;
+    color: #333;
+}
+
+#currentHobby {
+    color: #4a90e2;
+    font-weight: bold;
+}
+
+.hobby-section button {
+    padding: 8px 16px;
+    background: #4a90e2;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background 0.3s, transform 0.2s;
+}
+
+.hobby-section button:hover {
+    background: #357abd;
+    transform: translateY(-2px);
+}
+
+/* Stats Section */
+.stats-section {
+    background: #fff3e0;
+    padding: 15px;
+    border-radius: 8px;
+    border-left: 4px solid #ff9800;
+}
+
+.stats-section p {
+    margin-bottom: 10px;
+    color: #333;
+}
+
+#viewCount {
+    color: #ff9800;
+    font-weight: bold;
+    font-size: 1.2rem;
+}
+
+.stats-section button {
+    padding: 8px 16px;
+    background: #ff9800;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background 0.3s, transform 0.2s;
+}
+
+.stats-section button:hover {
+    background: #e68900;
+    transform: translateY(-2px);
+}
+
+/* Tablet View - Medium Screens (768px and below) */
+@media screen and (max-width: 768px) {
+    .container > h1 {
+        font-size: 2rem;
+    }
+
+    .profile-card {
+        grid-template-columns: 150px 1fr;
+        gap: 20px;
+        padding: 20px;
+    }
+
+    .profile-info h2 {
+        font-size: 1.5rem;
+    }
+
+    .profile-info h3 {
+        font-size: 1.1rem;
+    }
+}
+
+/* Mobile View - Small Screens (480px and below) */
+@media screen and (max-width: 480px) {
+    .container > h1 {
+        font-size: 1.5rem;
+        margin-bottom: 20px;
+    }
+
+    /* Switch to vertical layout using Flexbox */
+    .profile-card {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        padding: 20px;
+    }
+
+    .profile-image {
+        margin-bottom: 20px;
+    }
+
+    .profile-image img {
+        width: 150px;
+        height: 150px;
+    }
+
+    .profile-info {
+        width: 100%;
+    }
+
+    .profile-info h2 {
+        font-size: 1.3rem;
+    }
+
+    .profile-info h3 {
+        font-size: 1rem;
+    }
+
+    .input-section {
+        flex-direction: column;
+    }
+
+    .input-section input,
+    .input-section button {
+        width: 100%;
+    }
+}
+
+/* Optional: Alternative Float-based Layout */
+.profile-card.float-layout {
+    display: block;
+}
+
+.profile-card.float-layout .profile-image {
+    float: left;
+    width: 200px;
+    margin-right: 30px;
+}
+
+.profile-card.float-layout .profile-info {
+    overflow: hidden; /* Clearfix */
+}
+
+/* Animations */
+@keyframes slideIn {
+    from {
+        opacity: 0;
+        transform: translateX(-20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+.profile-info > * {
+    animation: slideIn 0.5s ease-out backwards;
+}
+
+.profile-info > *:nth-child(1) { animation-delay: 0.1s; }
+.profile-info > *:nth-child(2) { animation-delay: 0.2s; }
+.profile-info > *:nth-child(3) { animation-delay: 0.3s; }
+.profile-info > *:nth-child(4) { animation-delay: 0.4s; }
+.profile-info > *:nth-child(5) { animation-delay: 0.5s; }
+
