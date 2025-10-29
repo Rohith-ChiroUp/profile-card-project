@@ -7,12 +7,31 @@
 
 body {
     font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    background: linear-gradient(135deg, #0f2027 0%, #203a43 50%, #2c5364 100%);
     min-height: 100vh;
     padding: 20px;
     display: flex;
     justify-content: center;
     align-items: center;
+    position: relative;
+    overflow: hidden;
+}
+
+body::before {
+    content: '';
+    position: absolute;
+    width: 200%;
+    height: 200%;
+    background: radial-gradient(circle, rgba(67, 233, 123, 0.1) 0%, transparent 70%);
+    animation: float 15s ease-in-out infinite;
+    top: -50%;
+    left: -50%;
+}
+
+@keyframes float {
+    0%, 100% { transform: translate(0, 0) rotate(0deg); }
+    33% { transform: translate(30px, -50px) rotate(120deg); }
+    66% { transform: translate(-20px, 20px) rotate(240deg); }
 }
 
 /* Container */
@@ -20,6 +39,8 @@ body {
     width: 100%;
     max-width: 900px;
     margin: 0 auto;
+    position: relative;
+    z-index: 1;
 }
 
 .container > h1 {
@@ -27,19 +48,23 @@ body {
     color: white;
     margin-bottom: 30px;
     font-size: 2.5rem;
-    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3), 0 0 30px rgba(67, 233, 123, 0.3);
+    font-weight: 700;
+    letter-spacing: 1px;
 }
 
 /* Input Section */
 .input-section {
-    background: white;
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(10px);
     padding: 20px;
-    border-radius: 10px;
+    border-radius: 15px;
     margin-bottom: 30px;
-    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3), 0 0 20px rgba(67, 233, 123, 0.1);
     display: flex;
     gap: 10px;
     flex-wrap: wrap;
+    border: 1px solid rgba(67, 233, 123, 0.2);
 }
 
 .input-section input {
@@ -59,18 +84,20 @@ body {
 
 .input-section button {
     padding: 12px 24px;
-    background: #667eea;
-    color: white;
+    background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%);
+    color: #0f2027;
     border: none;
-    border-radius: 5px;
+    border-radius: 8px;
     font-size: 1rem;
+    font-weight: 600;
     cursor: pointer;
-    transition: background 0.3s, transform 0.2s;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(67, 233, 123, 0.3);
 }
 
 .input-section button:hover {
-    background: #5568d3;
     transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(67, 233, 123, 0.4);
 }
 
 .input-section button:active {
@@ -79,14 +106,16 @@ body {
 
 /* Profile Card - Using CSS Grid for larger screens */
 .profile-card {
-    background: white;
-    border-radius: 15px;
-    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
-    padding: 30px;
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(10px);
+    border-radius: 20px;
+    box-shadow: 0 15px 50px rgba(0, 0, 0, 0.3), 0 0 30px rgba(67, 233, 123, 0.1);
+    padding: 40px;
     display: grid;
     grid-template-columns: 200px 1fr;
     gap: 30px;
     animation: fadeIn 0.6s ease-in;
+    border: 1px solid rgba(67, 233, 123, 0.2);
 }
 
 @keyframes fadeIn {
@@ -108,14 +137,16 @@ body {
 .profile-image img {
     width: 100%;
     border-radius: 50%;
-    border: 5px solid #667eea;
-    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+    border: 5px solid transparent;
+    background: linear-gradient(white, white) padding-box,
+                linear-gradient(135deg, #43e97b, #38f9d7) border-box;
+    box-shadow: 0 8px 25px rgba(67, 233, 123, 0.3);
     transition: transform 0.3s, box-shadow 0.3s;
 }
 
 .profile-image img:hover {
-    transform: scale(1.05);
-    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+    transform: scale(1.05) rotate(5deg);
+    box-shadow: 0 12px 35px rgba(67, 233, 123, 0.5);
 }
 
 /* Profile Info Section - Using Flexbox */
@@ -132,17 +163,20 @@ body {
 }
 
 .profile-info h3 {
-    color: #667eea;
+    background: linear-gradient(135deg, #43e97b, #38f9d7);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
     font-size: 1.3rem;
-    font-weight: 500;
+    font-weight: 600;
 }
 
 /* Bio Section */
 .bio {
-    background: #f8f9fa;
+    background: linear-gradient(135deg, rgba(67, 233, 123, 0.08), rgba(56, 249, 215, 0.08));
     padding: 15px;
-    border-radius: 8px;
-    border-left: 4px solid #667eea;
+    border-radius: 12px;
+    border-left: 4px solid #43e97b;
     margin: 10px 0;
 }
 
@@ -153,9 +187,9 @@ body {
 
 /* Hobby Section */
 .hobby-section {
-    background: #e8f4f8;
+    background: linear-gradient(135deg, rgba(74, 144, 226, 0.1), rgba(56, 163, 249, 0.1));
     padding: 15px;
-    border-radius: 8px;
+    border-radius: 12px;
     border-left: 4px solid #4a90e2;
 }
 
@@ -171,24 +205,26 @@ body {
 
 .hobby-section button {
     padding: 8px 16px;
-    background: #4a90e2;
+    background: linear-gradient(135deg, #4a90e2, #38a3f9);
     color: white;
     border: none;
-    border-radius: 5px;
+    border-radius: 8px;
+    font-weight: 600;
     cursor: pointer;
-    transition: background 0.3s, transform 0.2s;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(74, 144, 226, 0.3);
 }
 
 .hobby-section button:hover {
-    background: #357abd;
     transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(74, 144, 226, 0.4);
 }
 
 /* Stats Section */
 .stats-section {
-    background: #fff3e0;
+    background: linear-gradient(135deg, rgba(255, 152, 0, 0.1), rgba(255, 193, 7, 0.1));
     padding: 15px;
-    border-radius: 8px;
+    border-radius: 12px;
     border-left: 4px solid #ff9800;
 }
 
@@ -205,17 +241,19 @@ body {
 
 .stats-section button {
     padding: 8px 16px;
-    background: #ff9800;
+    background: linear-gradient(135deg, #ff9800, #ffc107);
     color: white;
     border: none;
-    border-radius: 5px;
+    border-radius: 8px;
+    font-weight: 600;
     cursor: pointer;
-    transition: background 0.3s, transform 0.2s;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(255, 152, 0, 0.3);
 }
 
 .stats-section button:hover {
-    background: #e68900;
     transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(255, 152, 0, 0.4);
 }
 
 /* Tablet View - Medium Screens (768px and below) */
